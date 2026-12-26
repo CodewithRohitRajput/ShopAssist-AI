@@ -25,3 +25,38 @@ export const createTicket = async (req: Request, res: Response) => {
         })
     }
 }
+
+export const getAllTickets = async (req: Request, res: Response) => {
+    try{
+        const tickets = await Ticket.find().sort({createdAt : -1})
+
+        return res.status(200).json({
+            count : tickets.length,
+            tickets
+        })
+
+    }catch(err){
+        return res.status(500).json({
+            message : "Failed to fetch tickets"
+        })
+    }
+}
+
+
+export const getTicketById = async (req: Request, res: Response) => {
+    try{
+        const {id} = req.params;
+        const ticket = await Ticket.findById(id)
+
+        if(!ticket){
+            return res.status(404).json({
+                message : "Ticket not found"
+            })
+        }
+        return res.status(200).json({ticket})
+    }catch(err){
+        return res.status(500).json({
+            message : "Failed to fetch ticket"
+        })
+    }
+}
