@@ -20,7 +20,7 @@ app.get("/",(req,res)=>{
 })
 
 app.use("/ticket", ticketRouter)
-
+app.use("/policy", policyRouter)
 
 app.listen(port,()=>{
     console.log(`server is running on port ${port}`)
