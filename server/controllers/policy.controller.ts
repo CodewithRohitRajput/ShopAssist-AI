@@ -1,4 +1,5 @@
 import Policy from "../models/Policy.js";
+import { splitPolicy } from "../services/policy-ingestion.service.js";
 import type { Request, Response } from "express";
 
 export const createPolicy = async (req: Request, res: Response) => {
@@ -41,3 +42,29 @@ try{
     })
 }
 } 
+
+
+export const getPolicyChunks = async(req: Request, res: Response) => {
+    try{
+        const {id} = req.params;
+
+        const policy = await Policy.findById(id)
+
+        if(!policy) {
+            return res.status(404).json({
+                message : "Policy not found"
+            })
+        }
+
+        const chunks = await splitPolicy(policy.content)
+
+        return res.status(200).json({
+            message : "Policy split Done",
+            chunks
+        })
+    }catch(err){
+        return res.status(500).json({
+            message : "Failed to split policy"
+        })
+    }
+}

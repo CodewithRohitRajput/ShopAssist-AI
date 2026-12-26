@@ -1,9 +1,10 @@
 import { Router } from "express";
-import { createPolicy, getAllPolicies } from "../controllers/policy.controller.js"; 
+import { createPolicy, getAllPolicies, getPolicyChunks } from "../controllers/policy.controller.js"; 
 
 const router = Router()
 
 router.post("/create", createPolicy)
-router.post("/getAll", getAllPolicies)
+router.get("/getAll", getAllPolicies)
+router.get("/:id/chunks", getPolicyChunks)
 
 export default router;
