@@ -4,6 +4,8 @@ import cors from "cors"
 import connectDB from "./config/db.js"
 dotenv.config()
 
+import ticketRouter from "./routes/ticket.routes.js"
+
 const app = express()
 const port = 8000;
 
@@ -15,6 +17,8 @@ await connectDB()
 app.get("/",(req,res)=>{
     res.send("server is running")
 })
+
+app.use("/ticket", ticketRouter)
 
 
 app.listen(port,()=>{
