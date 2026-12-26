@@ -5,6 +5,7 @@ import connectDB from "./config/db.js"
 dotenv.config()
 
 import ticketRouter from "./routes/ticket.routes.js"
+import policyRouter from "./routes/policy.routes.js"
 
 const app = express()
 const port = 8000;
