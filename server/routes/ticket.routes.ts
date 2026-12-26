@@ -4,7 +4,7 @@ import { createTicket, getTicketById, getAllTickets } from "../controllers/ticke
 const router = Router()
 
 router.post("/create", createTicket)
-router.post("/get", getTicketById)
+router.post("/get/:id", getTicketById)
 router.post("/getAll", getAllTickets)
 
 export default router
