@@ -1,5 +1,6 @@
 import type {Request,Response} from "express"
 import Ticket from "../models/Ticket.js"
+import { generateAIReply } from "../services/ai-reply-service.js";  
 
 export const createTicket = async (req: Request, res: Response) => {
     try{
@@ -59,4 +60,30 @@ export const getTicketById = async (req: Request, res: Response) => {
             message : "Failed to fetch ticket"
         })
     }
+}
+
+export const generateTicketReply = async (req: Request, res: Response) => {
+ const {id} = req.params;
+ const ticket = await Ticket.findById(id)
+ if(!ticket) {
+    return res.status(404).json({
+        message : "Ticket not found"
+    })
+ }
+ const aiDraft = await generateAIReply({
+    customerName : ticket.customerName,
+    subject : ticket.subject,
+    message : ticket.message
+ });
+
+ ticket.aiDraft = String(aiDraft)
+ ticket.status = "DRAFT_READY"
+
+ await ticket.save()
+
+ return res.status(200).json({
+    aiDraft : ticket.aiDraft,
+    ticket
+ })
+
 }
