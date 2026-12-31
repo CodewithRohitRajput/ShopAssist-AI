@@ -6,6 +6,6 @@ const router = Router()
 router.post("/create", createTicket)
 router.get("/get/:id", getTicketById)
 router.get("/getAll", getAllTickets)
-router.post("/gen-reply/:id", getAllTickets)
+router.post("/gen-reply/:id", generateTicketReply)
 
 export default router
